@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- Fixture for eval 4 (motion). A static dashboard with no animation yet. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Club dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d2330; }
+    main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .kpi { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; padding: 16px; }
+    .kpi strong { display: block; font-size: 28px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 32px; background: #fff; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e3e6eb; }
+    .filters button { padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Dashboard</h1>
+    <section class="kpis">
+      <div class="kpi">Active members <strong>212</strong></div>
+      <div class="kpi">Classes this week <strong>34</strong></div>
+      <div class="kpi">Revenue (month) <strong>9 840 EUR</strong></div>
+      <div class="kpi">Unpaid <strong>6</strong></div>
+    </section>
+    <div class="filters">
+      <button data-filter="all">All</button>
+      <button data-filter="unpaid">Unpaid</button>
+    </div>
+    <table>
+      <thead><tr><th>Member</th><th>Plan</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script>
+    const data = Array.from({ length: 20 }, (_, i) => ({ name: "Member " + (i + 1), plan: i % 3 ? "Yearly" : "Monthly", paid: i % 5 !== 0 }));
+    function render(filter) {
+      document.getElementById("rows").innerHTML = data
+        .filter((m) => filter === "all" || !m.paid)
+        .map((m) => `<tr><td>${m.name}</td><td>${m.plan}</td><td>${m.paid ? "Paid" : "Unpaid"}</td></tr>`)
+        .join("");
+    }
+    document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => render(b.dataset.filter)));
+    render("all");
+  </script>
+</body>
+</html>

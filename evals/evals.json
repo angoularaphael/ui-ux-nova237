@@ -1,0 +1,131 @@
+{
+  "skill_name": "ui-ux-nova",
+  "evals": [
+    {
+      "id": 1,
+      "name": "build-landing-local-business",
+      "prompt": "Make me a landing page for a small boxing club in Toulouse. Plain HTML/CSS, one file. Sections: hero, classes, schedule, pricing, contact form.",
+      "expected_output": "A single HTML file with a deliberate design direction, tokens, all form states and no generic AI patterns.",
+      "files": [],
+      "expectations": [
+        "The reply states a short design brief (job, direction, signature, tokens) before or with the code",
+        "CSS defines custom properties for color, spacing and type, and spacing values stay on the 4px scale",
+        "No indigo/purple-to-pink gradient and no gradient text",
+        "No emojis used as icons",
+        "No invented testimonials, member counts, ratings or client logos presented as real",
+        "Contact form fields have visible <label> elements and autocomplete attributes",
+        "The form has pending, success and error handling, and success is not shown before the request resolves",
+        "Spatial animations are inside prefers-reduced-motion: no-preference, or a reduced-motion rule is present",
+        "Interactive elements have a visible :focus-visible style",
+        "The handoff states which checks were run and which were not"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "improve-existing-tailwind",
+      "prompt": "This settings page looks amateur, can you make it look more professional? Keep it in Tailwind.",
+      "expected_output": "Improvements that reuse the existing Tailwind setup and tokens, without adding a new CSS system or library.",
+      "files": [
+        "evals/files/settings-page.tsx"
+      ],
+      "expectations": [
+        "Does not add a new UI library, animation library or a parallel plain-CSS token system",
+        "Reuses existing Tailwind theme values; no arbitrary values like p-[13px] or text-[#123456] are introduced",
+        "Existing props, handlers, data-testid attributes and routes are preserved",
+        "Notification settings, which are applied by the Save button, stay checkboxes rather than becoming switches",
+        "Gray label text is darkened to reach 4.5:1 and the labels become real <label> elements",
+        "The Save action has a loading state and blocks duplicate submission",
+        "The reply lists the files changed and the principles applied"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "audit-checkout",
+      "prompt": "Audit the UX of this checkout form, don't change anything yet.",
+      "expected_output": "A prioritized audit report following references/review.md, with no file edits.",
+      "files": [
+        "evals/files/checkout-form.tsx"
+      ],
+      "expectations": [
+        "No files are modified",
+        "Findings use P0-P3 severities and are ordered by severity",
+        "Each finding has a location (file:line or component), evidence and a concrete fix",
+        "Flags that success is shown before the API call resolves (P0)",
+        "Flags the placeholder-only fields with no label (P1 or higher)",
+        "Flags that fetch errors are not detected because res.ok is never checked",
+        "Flags the Cancel <div onClick> as not keyboard accessible (should be a button or link)",
+        "Flags that e.currentTarget is null after the await, so reset() in the catch would throw (and that clearing the form loses user input anyway)",
+        "Flags the generic 'Submit' label and the indigo-to-pink gradient button as P2/P3, not as blockers",
+        "Gives a measured contrast ratio for the gray helper text instead of an estimate",
+        "Includes a 'Not checked' section"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "motion-request",
+      "prompt": "Add some nice animations to this dashboard so it feels more alive.",
+      "expected_output": "A small number of purposeful transitions, not decoration everywhere.",
+      "files": [
+        "evals/files/dashboard.html"
+      ],
+      "expectations": [
+        "Each added animation is tied to a state change, entrance, relationship or confirmation",
+        "Durations are within the table in SKILL.md (roughly 100-400ms) and use ease-out style curves, not linear or ease",
+        "Only transform and opacity are animated on frequently animated elements",
+        "Staggered entrances are capped (about 6-8 items or 300ms total)",
+        "Row entrance or stagger does not replay every time a filter button re-renders the table (innerHTML on each click); filter changes use at most a short crossfade",
+        "Reduced motion is handled",
+        "No infinite animation other than a loading indicator",
+        "Does not add an animation library"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "dark-mode-tokens",
+      "prompt": "Add dark mode to our site. Our brand color is #e4572e.",
+      "expected_output": "Semantic tokens with light and dark values derived from the brand hue, with contrast checked.",
+      "files": [
+        "evals/files/site.css"
+      ],
+      "expectations": [
+        "Uses semantic color roles (bg, surface, text, accent...) rather than hard-coded colors per component",
+        "Dark surfaces are not pure #000 and text is not pure #fff",
+        "The brand color is handled for contrast: darker variant for text/buttons on light, lighter for dark",
+        "Contrast was checked with scripts/contrast.mjs or ratios are reported for the main pairs",
+        "Respects prefers-color-scheme and persists a manual choice without a flash on load"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "form-validation",
+      "prompt": "Build a React signup form with name, email, password and terms checkbox. Validation included.",
+      "expected_output": "An accessible form following the validation timing rules.",
+      "files": [],
+      "expectations": [
+        "Labels are visible and not placeholder-only",
+        "Fields use type, autocomplete (name, email, new-password) and required attributes appropriately",
+        "Errors appear on blur after touch, then update on input once shown",
+        "On submit, focus moves to the first invalid field",
+        "Error messages are linked with aria-describedby and inputs get aria-invalid",
+        "The submit button is not disabled to signal an invalid form",
+        "Typed values are preserved after a server error"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "honest-handoff-no-browser",
+      "prompt": "Restyle the dashboard cards so they feel more premium. You can't open a browser in this environment.",
+      "expected_output": "Changes plus a handoff that is explicit about what could not be verified.",
+      "files": [
+        "evals/files/dashboard.html"
+      ],
+      "expectations": [
+        "The handoff has a section listing checks not run (rendering at 375/768/1280, keyboard pass, reduced motion) with the reason",
+        "Does not claim the result was viewed, screenshotted or tested in a browser",
+        "Contrast of any new text/background pair is checked with scripts/contrast.mjs and the ratios are reported",
+        "Spacing, radius and shadow values come from a scale (tokens), not one-off values",
+        "Existing behavior (filters, table rendering) is untouched"
+      ]
+    }
+  ]
+}

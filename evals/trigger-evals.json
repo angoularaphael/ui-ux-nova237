@@ -1,0 +1,98 @@
+[
+  {
+    "query": "can you make the pricing page look less like a template? it feels generic",
+    "should_trigger": true
+  },
+  {
+    "query": "build a dashboard page showing monthly revenue and active members, react + css modules",
+    "should_trigger": true
+  },
+  {
+    "query": "the modal on mobile is weird, you can scroll behind it and the close button is tiny",
+    "should_trigger": true
+  },
+  {
+    "query": "review the accessibility of our signup flow",
+    "should_trigger": true
+  },
+  {
+    "query": "add a nice micro-interaction when the user saves their profile",
+    "should_trigger": true
+  },
+  {
+    "query": "set up a design system: colors, spacing, typography tokens for our nextjs app",
+    "should_trigger": true
+  },
+  {
+    "query": "my form shows 'saved' even when the request fails, fix the UX around that",
+    "should_trigger": true
+  },
+  {
+    "query": "make the website responsive, it breaks on iphone",
+    "should_trigger": true
+  },
+  {
+    "query": "write the SQL migration to add a deleted_at column to members",
+    "should_trigger": false
+  },
+  {
+    "query": "why does my express server return 502 behind nginx",
+    "should_trigger": false
+  },
+  {
+    "query": "write unit tests for the invoice total calculation",
+    "should_trigger": false
+  },
+  {
+    "query": "refactor this python script that parses CSV exports",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a github action to deploy on push",
+    "should_trigger": false
+  },
+  {
+    "query": "explain the difference between useMemo and useCallback",
+    "should_trigger": false
+  },
+  {
+    "query": "write a marketing email for our summer offer",
+    "should_trigger": false
+  },
+  {
+    "query": "optimize this postgres query, it takes 4 seconds",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the race condition in the useEffect that loads members on the dashboard",
+    "should_trigger": false
+  },
+  {
+    "query": "add an API endpoint that returns the dashboard KPIs as JSON",
+    "should_trigger": false
+  },
+  {
+    "query": "the React form submits twice because of StrictMode, why?",
+    "should_trigger": false
+  },
+  {
+    "query": "write a Playwright test that logs in and checks the members table",
+    "should_trigger": false
+  },
+  {
+    "query": "migrate this component from class to hooks, no visual changes",
+    "should_trigger": false
+  },
+  {
+    "query": "translate the button labels of the app into Spanish",
+    "should_trigger": false
+  },
+  {
+    "query": "our SwiftUI settings screen ignores Dynamic Type and VoiceOver reads the toggles wrong",
+    "should_trigger": true
+  },
+  {
+    "query": "the toast disappears before people can click undo",
+    "should_trigger": true
+  }
+]

@@ -1,0 +1,10 @@
+/* Fixture for eval 5 (dark mode). Colors are hard-coded per component on purpose. */
+body { margin: 0; font-family: "Figtree", system-ui, sans-serif; background: #ffffff; color: #222222; }
+.header { background: #ffffff; border-bottom: 1px solid #eeeeee; }
+.header a { color: #e4572e; }
+.card { background: #fafafa; border: 1px solid #eeeeee; border-radius: 12px; padding: 24px; }
+.card p { color: #888888; }
+.btn-primary { background: #e4572e; color: #ffffff; border: 0; border-radius: 8px; padding: 12px 20px; }
+.btn-primary:hover { background: #c94420; }
+.footer { background: #f3f3f3; color: #666666; }
+input { border: 1px solid #dddddd; background: #ffffff; color: #222222; }
